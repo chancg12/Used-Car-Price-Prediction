@@ -1,15 +1,13 @@
 # Used Car Price Prediction (중고차 가격 예측)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chancg12/Used-Car-Price-Prediction/blob/main/Used_Car_Price_Prediction.ipynb)
-
-기계학습실습 과제로 수행한 **중고차 가격 예측(Used Car Price Prediction)** 프로젝트입니다.  
-다양한 트리 기반 모델과 스태킹 앙상블(`StackingRegressor`), 도메인 기반 특성 공학(Feature Engineering), 그리고 타겟 변수 로그 변환(`TransformedTargetRegressor`)을 단계적으로 적용하여 예측 성능을 개선했습니다.
+기계학습실습 과제로 수행한 **중고차 가격 예측(Used Car Price Prediction)** 프로젝트입니다.
+다양한 트리 기반 모델과 스태킹으로 모델을 예측 후, 특성 공학(Feature Engineering), 그리고 타겟 변수 로그 스케일을 단계적으로 적용하여 예측 성능을 개선했습니다.
 
 ---
 
 ## 1. 프로젝트 개요
 
-* **목표**: 차량의 연식, 주행거리, 연비, 배기량, 출력, 브랜드 등 주요 제원 정보를 바탕으로 중고차 판매 가격(`Price`, 단위: Lakh INR)을 예측하는 회귀 모델 구축
+* **목표**: 차량의 연식, 주행거리, 연비, 배기량, 출력, 브랜드 등 정보를 바탕으로 중고차 판매 가격(Price)을 예측하는 회귀 모델 구축
 * **데이터셋**: `train-data.csv` (총 6,019개 샘플, 12개 입력 특성 + 1개 타겟 변수 `Price`)
 * **데이터 분할**: 학습 데이터 80% (4,815개) / 테스트 데이터 20% (1,204개), `random_state=42`
 
