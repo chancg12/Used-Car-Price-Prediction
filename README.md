@@ -73,4 +73,19 @@
 - 내용 : 별도의 복잡한 전처리 없이 범주형 결측치는 'Missing', 수치형 결측치는 -1로 단순 대체한 뒤 기본 스태킹 모델(XGBoost, LightGBM, ExtraTrees, RandomForest 조합) 학습
 - 평가 결과 : R2 = 0.8765 / MAE = 1.7490
 
-[Step 2. 데이터
+[Step 2. 데이터 정제 및 특성 공학 (Feature Engineering)]
+- 내용 : 문자열과 단위가 섞여 있던 수치를 정제하고 도메인 파생변수를 추가하여 입력 피처를 12개에서 17개로 확장
+  1) 단위 분리 및 수치화
+     - Mileage : 수치와 단위(kmpl, km/kg -> Mileage_unit) 분리 후 0.0 이상치를 결측치(NaN)로 처리
+     - Engine, Power : 단위(CC, bhp) 제거 및 'null bhp' 등 비정상 문자열 결측 처리
+     - New_Price : Lakh와 Cr 단위를 분리한 뒤 Lakh 기준으로 단위 통일 (Cr * 100)
+  2) 도메인 기반 파생변수 생성
+     - Brand : 차량명(Name)의 첫 단어에서 제조사 브랜드 추출
+     - Car_Age : 기준 연도 대비 차량 연식 계산 (2020 - Year)
+     - Km_per_Year : 연평균 주행거리 (Kilometers_Driven / (Car_Age + 1))
+     - Power_per_CC : 배기량 대비 출력 비율 (Power / (Engine + 1))
+- 평가 결과 : R2 = 0.8886 / MAE = 1.4981 (Baseline 대비 MAE 약 14.3% 개선)
+
+[Step 3. 타겟 변수 로그 변환 (TransformedTargetRegressor)]
+- 내용 : 가격(Price) 데이터의 우측 꼬리가 긴(Right-skewed) 분포 특성을 완화하기 위해 np.log1p 변환 및 np.expm1 역변환 적용
+- 평가 결과 : R2 = 0.9028 / MAE = 1.2846 (최종 최고 성능 달성)
