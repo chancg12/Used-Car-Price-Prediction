@@ -19,15 +19,15 @@
 | :--- | :--- | :--- |
 | `Name` | 차량 모델명 | 범주형 변수 |
 | `Location` | 차량 판매 지역 | 범주형 변수 |
-| `Year` | 출시 연식 | 1998 ~ 2019 |
+| `Year` | 출시 연식 | 1998 ~ 2019, 수치형 변수 |
 | `Kilometers_Driven` | 누적 주행거리 (km) | 수치형 변수 |
-| `Fuel_Type` | 연료 유형 | CNG, Diesel, Petrol 등 |
-| `Transmission` | 변속기 종류 | Manual, Automatic |
-| `Owner_Type` | 이전 소유주 이력 | First, Second, Third 등 |
-| `Mileage` | 연비 (`kmpl` / `km/kg`) | 단위 분리 및 수치화 |
-| `Engine` | 배기량 (`CC`) | 단위 제거 및 수치화 |
-| `Power` | 최대 출력 (`bhp`) | 단위 제거 및 수치화 |
-| `Seats` | 좌석 수 | 결측치 42개 존재 |
+| `Fuel_Type` | 연료 유형 | 범주형 변수 |
+| `Transmission` | 변속기 종류 | 2종류 Manual, Automatic, 범주형 변수 |
+| `Owner_Type` | 이전 소유주 이력 | 범주형 변수 |
+| `Mileage` | 연비 (`kmpl` / `km/kg`) | 결측치 존재, 수치와 단위 존재, 범주형 변수 |
+| `Engine` | 배기량 (`CC`) | 수치와 단위 존재, 범주형 변수 |
+| `Power` | 최대 출력 (`bhp`) | 수치와 단위 존재, 범주형 변수 |
+| `Seats` | 좌석 수 | 수치형 변수, 결측치 42개 존재 |
 | `New_Price` | 동일 모델 신차 가격 (`Lakh` / `Cr`) | 단위 참고 (`1 Cr = 100 Lakh`), 결측치 다수 존재 |
 | **`Price`** | **중고차 판매 가격 (`Lakh`)** | **예측 타겟 (Target)** |
 
@@ -36,7 +36,7 @@
 ## 3. 단계별 모델링 및 성능 개선 과정
 
 ### Step 1. Baseline Stacking Model
-* **전처리**: 별도의 문자열 파싱 없이 범주형 결측치는 `'Missing'`, 수치형 결측치는 `-1`로 대체하여 기본 스태킹 모델 학습
+* **전처리**: 별도의 전처리 없이 범주형 결측치는 `'Missing'`, 수치형 결측치는 `-1`로 대체하여 기본 스태킹 모델 학습
 * **성능**: $R^2 = 0.8765$, $\text{MAE} = 1.7490$
 
 ### Step 2. 데이터 정제 및 특성 공학 (Feature Engineering)
