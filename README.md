@@ -1,94 +1,76 @@
 # Used Car Price Prediction (중고차 가격 예측)
 
-기계학습실습 과제로 수행한 **중고차 가격 예측(Used Car Price Prediction)** 프로젝트입니다.
-다양한 트리 기반 모델과 스태킹으로 모델을 예측 후, 특성 공학(Feature Engineering), 그리고 타겟 변수 로그 스케일을 단계적으로 적용하여 예측 성능을 개선했습니다.
+기계학습실습 과제로 수행한 중고차 가격 예측(Used Car Price Prediction) 프로젝트입니다.
+다양한 트리 기반 모델과 스태킹(Stacking) 앙상블을 기반으로, 데이터 정제 및 특성 공학(Feature Engineering), 타겟 변수 로그 변환을 단계적으로 적용하여 예측 성능을 개선했습니다.
 
----
+====================================================================
 
-## 1. 프로젝트 개요
+# 1. 저장소(Repository) 파일 구성
 
-* **목표**: 차량의 연식, 주행거리, 연비, 배기량, 출력, 브랜드 등 정보를 바탕으로 중고차 판매 가격(Price)을 예측하는 회귀 모델 구축
-* **데이터셋**: `Used-Car-Price_data.csv` (총 6,019개 샘플, 12개 입력 특성 + 1개 타겟 변수)
-* **데이터 분할**: 학습 데이터 80% (4,815개) / 테스트 데이터 20% (1,204개), 난수 고정을 위해서 `random_state=42`
+본 저장소에는 실행에 필요한 모든 파일이 포함되어 있습니다.
 
----
+- Used_Car_Price_Prediction.ipynb : 데이터 전처리, 특성 공학, 모델 학습 및 평가가 포함된 전체 실행 코드 (Google Colab 환경)
+- Used-Car-Price_data.csv : 학습 및 테스트에 사용되는 원본 데이터셋 (총 6,019개 샘플)
+- README.md : 프로젝트 설명 및 Colab 실행 가이드
 
-## 2. 데이터 설명 및 주요 피처
+====================================================================
 
-| 컬럼명 | 설명 | 비고 |
-| :--- | :--- | :--- |
-| `Name` | 차량 모델명 | 범주형 변수 |
-| `Location` | 차량 판매 지역 | 범주형 변수 |
-| `Year` | 출시 연식 | 1998 ~ 2019, 수치형 변수 |
-| `Kilometers_Driven` | 누적 주행거리 (km) | 수치형 변수 |
-| `Fuel_Type` | 연료 유형 | 범주형 변수 |
-| `Transmission` | 변속기 종류 | 2종류 Manual, Automatic, 범주형 변수 |
-| `Owner_Type` | 이전 소유주 이력 | 범주형 변수 |
-| `Mileage` | 연비 (`kmpl` / `km/kg`) | 결측치 존재, 수치와 단위 존재, 범주형 변수 |
-| `Engine` | 배기량 (`CC`) | 수치와 단위 존재, 범주형 변수 |
-| `Power` | 최대 출력 (`bhp`) | 수치와 단위 존재, 범주형 변수 |
-| `Seats` | 좌석 수 | 수치형 변수, 결측치 42개 존재 |
-| `New_Price` | 동일 모델 신차 가격 (`Lakh` / `Cr`) | 단위 참고 (`1 Cr = 100 Lakh`), 결측치 다수 존재 |
-| **`Price`** | **중고차 판매 가격 (`Lakh`)** | **예측 타겟 (Target)** |
+# 2. Google Colab 실행 방법 (필독)
 
----
+본 코드는 별도의 로컬 환경 설정 없이 Google Colab에서 바로 실행할 수 있도록 작성되었습니다.
+경로 오류 없이 한 번에 실행하기 위해 아래 순서를 그대로 따라 해주세요.
 
-## 3. 단계별 모델링 및 성능 개선 과정
+[사전 준비: 파일 다운로드]
+1. 본 GitHub 페이지 상단의 초록색 [Code] 버튼을 누른 뒤 [Download ZIP]을 클릭하여 압축을 풀거나, 아래 두 파일을 개별 다운로드합니다.
+   - Used_Car_Price_Prediction.ipynb
+   - Used-Car-Price_data.csv
 
-### Step 1. Baseline Stacking Model
-* **전처리**: 별도의 전처리 없이 범주형 결측치는 `'Missing'`, 수치형 결측치는 `-1`로 대체하여 기본 스태킹 모델 학습
-* **성능**: $R^2 = 0.8765$, $\text{MAE} = 1.7490$
+[Colab 업로드 및 실행 순서]
+1. Google Colab(https://colab.research.google.com)에 접속하여 로그인합니다.
+2. 상단 메뉴에서 [파일] -> [노트 업로드]를 클릭한 뒤, 다운로드한 'Used_Car_Price_Prediction.ipynb' 파일을 업로드합니다.
+3. 노트북이 열리면 화면 왼쪽 사이드바에 있는 [폴더 모양 아이콘(파일)]을 클릭합니다.
+4. 파일 창 상단의 [세션 저장소에 업로드 아이콘(종이에 위쪽 화살표)]을 클릭하여 'Used-Car-Price_data.csv' 파일을 업로드합니다.
+   (주의: 별도의 하위 폴더를 만들지 말고, 기본 경로인 '/content/' 위치에 바로 업로드해야 합니다. 업로드 후 좌측 목록에 'Used-Car-Price_data.csv'가 보이면 정상입니다.)
+5. Colab 상단 메뉴에서 [런타임] -> [모두 실행] (단축키: Ctrl + F9)을 클릭합니다.
+6. 코드가 위에서부터 순차적으로 실행되며, 약 1~2분 내로 모든 전처리 및 모델 학습 결과(R2, MAE)가 출력됩니다.
 
-### Step 2. 데이터 정제 및 특성 공학 (Feature Engineering)
-문자열로 혼합되어 있던 수치 데이터를 분리하고, 차량 가치를 반영하는 파생변수를 생성하여 입력 피처를 12개에서 17개로 확장했습니다.
-1. **단위 분리 및 수치형 변환**:
-   * `Mileage`: 수치와 단위(`kmpl`, `km/kg` $\rightarrow$ `Mileage_unit`) 분리 후, 이상치(`0.0`)를 결측치(`NaN`)로 처리
-   * `Engine`, `Power`: 단위(`CC`, `bhp`) 제거 및 `'null bhp'` 등 비정상 문자열 결측 처리
-   * `New_Price`: `Lakh`와 `Cr` 단위를 분리한 뒤 `Lakh` 기준으로 단위 통일 (`Cr * 100`)
-2. **도메인 기반 파생변수 생성**:
-   * `Brand`: 차량명(`Name`)의 첫 단어에서 제조사 브랜드 추출
-   * `Car_Age`: 기준 연도 대비 차량 연식 계산 (`2020 - Year`)
-   * `Km_per_Year`: 연평균 주행거리 (`Kilometers_Driven / (Car_Age + 1)`)
-   * `Power_per_CC`: 배기량 대비 출력 비율 (`Power / (Engine + 1)`)
-* **성능**: $R^2 = 0.8886$, $\text{MAE} = 1.4981$ (Baseline 대비 MAE 약 14.3% 감소)
+[실행 시 참고 및 주의사항]
+- Google Drive 마운트(drive.mount)는 사용하지 않으며, 세션 저장소 기본 경로('Used-Car-Price_data.csv')에서 데이터를 바로 불러옵니다.
+- 만약 Google Drive에 파일을 넣고 실행하실 경우, 코드 상단의 데이터 로드 부분 경로를 본인 드라이브 경로(예: '/content/drive/MyDrive/Used-Car-Price_data.csv')로 수정해야 합니다.
+- 사용된 주요 라이브러리(pandas, numpy, scikit-learn, xgboost, lightgbm)는 Google Colab에 기본 설치되어 있어 별도의 pip install 과정이 필요하지 않습니다.
+- 런타임이 재시작되거나 세션이 만료된 경우, 세션 저장소의 csv 파일이 초기화되므로 3~4번 과정을 다시 진행해 주세요.
 
-### Step 3. 타겟 변수 로그 변환 (`TransformedTargetRegressor`)
-* 가격(`Price`) 데이터의 우측 꼬리가 긴(Right-skewed) 분포 특성을 완화하기 위해 `np.log1p` 변환 및 `np.expm1` 역변환을 적용했습니다.
-* **성능**: **$R^2 = 0.9028$, $\text{MAE} = 1.2846$** (최종 최고 성능 달성)
+====================================================================
 
----
+# 3. 프로젝트 및 데이터 개요
 
-## 4. 모델 아키텍처 (Stacking Ensemble)
+- 목표 : 차량의 연식, 주행거리, 연비, 배기량, 출력, 브랜드 등 12개 정보를 바탕으로 중고차 판매 가격(Price)을 예측하는 회귀 모델 구축
+- 데이터셋 : Used-Car-Price_data.csv (총 6,019개 샘플, 12개 입력 특성 + 1개 타겟 변수)
+- 데이터 분할 : 학습 데이터 80% (4,815개) / 테스트 데이터 20% (1,204개), 재현성을 위해 random_state=42 고정
 
-4종의 트리 기반 모델을 Base Estimators로 구성하고, 메타 모델(`final_estimator`)로 `RidgeCV`를 사용한 2-Fold Stacking 회귀 모델을 구축했습니다.
+[주요 변수 설명]
+- Name : 차량 모델명 (범주형)
+- Location : 차량 판매 지역 (범주형)
+- Year : 출시 연식, 1998 ~ 2019 (수치형)
+- Kilometers_Driven : 누적 주행거리, km 단위 (수치형)
+- Fuel_Type : 연료 유형 (범주형)
+- Transmission : 변속기 종류 - Manual, Automatic (범주형)
+- Owner_Type : 이전 소유주 이력 (범주형)
+- Mileage : 연비, kmpl 또는 km/kg 단위 포함 문자열 (결측치 및 0.0 이상치 존재)
+- Engine : 배기량, CC 단위 포함 문자열
+- Power : 최대 출력, bhp 단위 포함 문자열 ('null bhp' 등 결측 문자열 존재)
+- Seats : 좌석 수 (수치형, 결측치 42개 존재)
+- New_Price : 동일 모델 신차 가격, Lakh 또는 Cr 단위 포함 문자열 (1 Cr = 100 Lakh, 결측치 다수 존재)
+- Price : 중고차 판매 가격, Lakh 단위 (예측 대상 타겟 변수)
 
-* **Base Models**:
-  * **XGBoost** (`XGBRegressor`): `n_estimators=500`, `learning_rate=0.03`, `max_depth=5`, `subsample=0.8`, `enable_categorical=True`
-  * **LightGBM** (`LGBMRegressor`): `n_estimators=500`, `learning_rate=0.03`, `num_leaves=31`, `subsample=0.8`
-  * **CatBoost** (`CatBoostRegressor`): `iterations=700`, `learning_rate=0.04`, `depth=6`, `cat_features` 지정
-  * **Extra Trees** (`ExtraTreesRegressor`): `ColumnTransformer` + `OrdinalEncoder` 파이프라인 결합
-* **Meta Model**:
-  * **RidgeCV**: `alphas=[0.1, 1.0, 10.0, 50.0, 100.0]`
-* **Target Wrapper**:
-  * **TransformedTargetRegressor**: `func=np.log1p`, `inverse_func=np.expm1`
+====================================================================
 
----
+# 4. 코드 구조 및 단계별 성능 개선 과정
 
-## 5. 실험 결과 요약
+코드는 총 3단계의 실험 흐름으로 구성되어 있습니다.
 
-| 단계 | 모델 구성 | 입력 피처 수 | $R^2$ Score | MAE (Lakh) |
-| :--- | :--- | :---: | :---: | :---: |
-| **Step 1** | Baseline Stacking (`XGB` + `LGB` + `Cat` + `ExtraTrees`) | 12 | 0.8765 | 1.7490 |
-| **Step 2** | Feature Engineering + Stacking | 17 | 0.9058 | 1.4981 |
-| **Step 3** | **Feature Engineering + Log Target + Stacking** | **17** | **0.9135** | **1.195** |
+[Step 1. Baseline Stacking Model]
+- 내용 : 별도의 복잡한 전처리 없이 범주형 결측치는 'Missing', 수치형 결측치는 -1로 단순 대체한 뒤 기본 스태킹 모델(XGBoost, LightGBM, ExtraTrees, RandomForest 조합) 학습
+- 평가 결과 : R2 = 0.8765 / MAE = 1.7490
 
----
-
-## 6. 폴더 구조 및 실행 방법
-
-### 폴더 구조
-```text
-Used-Car-Price-Prediction/
-├── Used_Car_Price_Prediction.ipynb   # 데이터 탐색, 전처리, 모델링 및 평가 전체 노트북
-├── train-data.csv                    # 중고차 학습 데이터셋
-└── README.md                         # 프로젝트 설명 문서
+[Step 2. 데이터
