@@ -5,9 +5,9 @@
 
 ====================================================================
 
-# 1. 저장소(Repository) 파일 구성
+# 1. 파일 구성
 
-본 저장소에는 실행에 필요한 모든 파일이 포함되어 있습니다.
+실행에 필요한 모든 파일이 포함되어 있습니다.
 
 - Used_Car_Price_Prediction.ipynb : 데이터 전처리, 특성 공학, 모델 학습 및 평가가 포함된 전체 실행 코드 (Google Colab 환경)
 - Used-Car-Price_data.csv : 학습 및 테스트에 사용되는 원본 데이터셋 (총 6,019개 샘플)
@@ -18,7 +18,6 @@
 # 2. Google Colab 실행 방법 (필독)
 
 본 코드는 별도의 로컬 환경 설정 없이 Google Colab에서 바로 실행할 수 있도록 작성되었습니다.
-경로 오류 없이 한 번에 실행하기 위해 아래 순서를 그대로 따라 해주세요.
 
 [사전 준비: 파일 다운로드]
 1. 본 GitHub 페이지 상단의 초록색 [Code] 버튼을 누른 뒤 [Download ZIP]을 클릭하여 압축을 풀거나, 아래 두 파일을 개별 다운로드합니다.
@@ -37,7 +36,7 @@
 [실행 시 참고 및 주의사항]
 - Google Drive 마운트(drive.mount)는 사용하지 않으며, 세션 저장소 기본 경로('Used-Car-Price_data.csv')에서 데이터를 바로 불러옵니다.
 - 만약 Google Drive에 파일을 넣고 실행하실 경우, 코드 상단의 데이터 로드 부분 경로를 본인 드라이브 경로(예: '/content/drive/MyDrive/Used-Car-Price_data.csv')로 수정해야 합니다.
-- 사용된 주요 라이브러리(pandas, numpy, scikit-learn, xgboost, lightgbm)는 Google Colab에 기본 설치되어 있어 별도의 pip install 과정이 필요하지 않습니다.
+- 사용된 주요 라이브러리(pandas, numpy, scikit-learn, xgboost, lightgbm)는 Google Colab에 기본 설치되어 있지만 catboost의 경우 pip install 과정이 필요합니다. 코드 내에 포함되어 있습니다.
 - 런타임이 재시작되거나 세션이 만료된 경우, 세션 저장소의 csv 파일이 초기화되므로 3~4번 과정을 다시 진행해 주세요.
 
 ====================================================================
@@ -87,5 +86,5 @@
 - 평가 결과 : R2 = 0.8886 / MAE = 1.4981 (Baseline 대비 MAE 약 14.3% 개선)
 
 [Step 3. 타겟 변수 로그 변환 (TransformedTargetRegressor)]
-- 내용 : 가격(Price) 데이터의 우측 꼬리가 긴(Right-skewed) 분포 특성을 완화하기 위해 np.log1p 변환 및 np.expm1 역변환 적용
+- 내용 : 가격(Price) 데이터의 꼬리가 긴 분포 특성을 완화하기 위해 np.log1p 변환 및 np.expm1 역변환 적용
 - 평가 결과 : R2 = 0.9028 / MAE = 1.2846 (최종 최고 성능 달성)
