@@ -24,7 +24,7 @@
 본 코드는 별도의 로컬 환경 설정 없이 Google Colab에서 바로 실행할 수 있도록 작성되었습니다.
 
 [사전 준비: 파일 다운로드]
-1. 본 GitHub 페이지 상단의 초록색 [Code] 버튼을 누른 뒤 [Download ZIP]을 클릭하여 압축을 풀거나, 아래 두 파일을 개별 다운로드합니다.
+1. 본 GitHub 페이지 상단의 초록색 [Code] 버튼을 누른 뒤 [Download ZIP]을 클릭하여 압축을 풀거나, 아래 두 파일을 개별 다운로드합니다. 혹은 파일을 개별로 다운로드합니다.
    - Used_Car_Price_Prediction.ipynb
    - Used-Car-Price_data.csv
 
