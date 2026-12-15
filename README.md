@@ -14,7 +14,9 @@
 - Used_Car_Price_Prediction.ipynb : 데이터 전처리, 특성 공학, 모델 학습 및 평가가 포함된 전체 실행 코드 (Google Colab 환경)
 - Used-Car-Price_data.csv : 학습 및 테스트에 사용되는 원본 데이터셋 (총 6,019개 샘플)
 - README.md : 프로젝트 설명 및 Colab 실행 가이드
-
+- 데이터는 Kaggle의 Used Cars Price Prediction의 train 데이터를 활용했습니다.
+- https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction
+- 
 ====================================================================
 
 # 2. Google Colab 실행 방법
@@ -30,15 +32,17 @@
 1. Google Drive에 접속하여 로그인합니다.
 2. Drive에 다운로드한 'Used_Car_Price_Prediction.ipynb' 파일을 업로드합니다.
 3. 파일을 열고 실행하면 됩니다.
-4. Colab 상단 메뉴에서 [런타임] -> [모두 실행] (단축키: Ctrl + F9)을 클릭합니다.
-5. 코드가 위에서부터 순차적으로 실행되며, 약 1~2분 내로 모든 전처리 및 모델 학습 결과(R2, MAE)가 출력됩니다.
+4. Colab 상단 메뉴에서 [런타임] -> [모두 실행]을 클릭합니다.
+5. 코드가 위에서부터 순차적으로 실행되며 모든 전처리 및 모델 학습 결과(R2, MAE)가 출력됩니다. 실행 시간은 어느 정도 걸립니다.
 
 [실행 시 참고 및 주의사항]
+- Google Colab 설치가 필요합니다.
 - 기본적으로 코드에서 데이터를 불러올 때, Github에서 raw 주소를 불러오기 때문에 즉시 실행이 가능할 수 있지만 오류가 발생할 경우 데이터를 직접 받아서 드라이브 업로드 후 경로를 입력해주세요.
 - 만약 Google Drive에 파일을 넣고 실행하실 경우, 코드 상단의 데이터 로드 부분 경로를 본인 드라이브 경로로 수정해야 합니다.
-- 사용된 주요 라이브러리(pandas, numpy, scikit-learn, xgboost, lightgbm)는 Google Colab에 기본 설치되어 있지만 catboost의 경우 pip install 과정이 필요합니다. 코드 내에 포함되어 있습니다.
+- 사용된 주요 라이브러리(pandas, numpy, scikit-learn, xgboost, lightgbm)는 Google Colab에 기본 설치되어 있지만, catboost의 경우 pip install 과정이 필요합니다. 코드 내에 포함되어 있습니다.
 - 런타임이 재시작되거나 세션이 만료된 경우 전체가 초기화되므로 모두 재실행 해주세요.
 - 코드에는 주석으로 설명이 되어있습니다.
+  
 ====================================================================
 
 # 3. 프로젝트 및 데이터 개요
