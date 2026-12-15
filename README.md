@@ -79,8 +79,8 @@
 | 단계 | 모델 구성 | 입력 피처 수 | $R^2$ Score | MAE (Lakh) |
 | :--- | :--- | :---: | :---: | :---: |
 | **Step 1** | Baseline Stacking (`XGB` + `LGB` + `Cat` + `ExtraTrees`) | 12 | 0.8765 | 1.7490 |
-| **Step 2** | Feature Engineering + Stacking | 17 | 0.8886 | 1.4981 |
-| **Step 3** | **Feature Engineering + Log Target + Stacking** | **17** | **0.9028** | **1.2846** |
+| **Step 2** | Feature Engineering + Stacking | 17 | 0.9058 | 1.4981 |
+| **Step 3** | **Feature Engineering + Log Target + Stacking** | **17** | **0.9135** | **1.195** |
 
 ---
 
